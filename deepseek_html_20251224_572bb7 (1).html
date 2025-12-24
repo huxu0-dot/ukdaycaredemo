@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The XYZ Daycare | Fun & Safe Childcare in the UK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Comic+Neue:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC5cW3uFy96J2QO0vqV1YH4QmK7d5x5x5k&callback=initMap&libraries=places" async defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #FF9E6D;
+            --secondary: #6DC9FF;
+            --accent: #FF6B9D;
+            --yellow: #FFD166;
+            --green: #06D6A0;
+            --light: #FFF9F5;
+            --dark: #5A4E4A;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s ease;
+            --radius: 20px;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 249, 245, 0.95);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+            font-size: 2.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            background: var(--yellow);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 158, 109, 0.85), rgba(109, 201, 255, 0.8));
+            z-index: -1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: bounceIn 1.2s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            background-color: #ff4d87;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 107, 157, 0.5);
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 8px;
+            background: var(--yellow);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 5px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--yellow);
+        }
+        
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 20px rgba(255, 158, 109, 0.3);
+        }
+        
+        .service-card h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 8px solid white;
+            position: relative;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            background: var(--yellow);
+            z-index: -1;
+            border-radius: var(--radius);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .features {
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .feature-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-item i {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+        
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: 5px solid white;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1) rotate(2deg);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Map Section */
+        .map-container {
+            height: 500px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            border: 8px solid white;
+            position: relative;
+        }
+        
+        .map-container::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: -15px;
+            bottom: -15px;
+            background: var(--secondary);
+            z-index: -1;
+            border-radius: var(--radius);
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #f0f9ff;
+            padding: 80px 0;
+            border-radius: 40px;
+            margin: 40px 0;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-item {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 20px;
+            border-left: 8px solid var(--accent);
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 3px solid var(--yellow);
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 5px;
+            background: var(--yellow);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--yellow);
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.3rem;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-8px) rotate(10deg);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+        
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .chatbot-btn {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+            transition: var(--transition);
+            border: none;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .chatbot-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.8);
+        }
+        
+        .chatbot-window {
+            position: absolute;
+            bottom: 100px;
+            right: 0;
+            width: 380px;
+            height: 550px;
+            background-color: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            animation: slideUp 0.4s ease-out;
+            border: 5px solid var(--yellow);
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .close-chatbot {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-chatbot:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+        
+        .chatbot-body {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            background-color: #f9f9f9;
+        }
+        
+        .chat-message {
+            margin-bottom: 20px;
+            max-width: 85%;
+            padding: 15px 20px;
+            border-radius: 25px;
+            line-height: 1.4;
+            position: relative;
+        }
+        
+        .bot-message {
+            background-color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .user-message {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--secondary);
+            border-radius: 30px;
+            outline: none;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .chatbot-input input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.2);
+        }
+        
+        .chatbot-input button {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.3rem;
+        }
+        
+        .chatbot-input button:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+        
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .quick-btn {
+            background-color: white;
+            border: 2px solid var(--secondary);
+            border-radius: 25px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .quick-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: white;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+                padding-top: 40px;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0 0 30px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .chatbot-window {
+                width: 320px;
+                height: 480px;
+                right: -20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .chatbot-window {
+                width: calc(100vw - 40px);
+                right: 20px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        /* Decorative Elements */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: -1;
+        }
+        
+        .bubble-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            right: 5%;
+            background: rgba(255, 158, 109, 0.2);
+        }
+        
+        .bubble-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            left: 3%;
+            background: rgba(109, 201, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-baby"></i>
+                The XYZ Daycare
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#location">Location</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <video autoplay muted loop class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-children-playing-with-a-dancing-fountain-4159-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="container hero-content">
+            <h1>Welcome to The XYZ Daycare!</h1>
+            <p>Where learning is fun, friendships are made, and childhood is cherished. A safe, colorful world for your little ones to explore and grow!</p>
+            <a href="#about" class="btn">Explore Our World <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Our Daycare</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6953dfdd5c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80" alt="Children playing at daycare">
+                </div>
+                
+                <div class="about-text">
+                    <h3>Your Child's Adventure Land!</h3>
+                    <p>At The XYZ Daycare, we've created a magical world where children can learn, play, and grow in a safe, nurturing environment. Our colorful spaces, friendly educators, and exciting activities make every day an adventure!</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <i class="fas fa-palette"></i>
+                            <div>
+                                <h4>Creative Environment</h4>
+                                <p>Bright, colorful classrooms filled with toys, books, and art supplies to spark imagination.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-seedling"></i>
+                            <div>
+                                <h4>Nature & Outdoor Play</h4>
+                                <p>Beautiful outdoor playgrounds and garden areas for fresh air and physical activity.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-cookie-bite"></i>
+                            <div>
+                                <h4>Healthy Nutrition</h4>
+                                <p>Delicious, nutritious meals and snacks made with fresh ingredients every day.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Fun Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Baby Bears</h3>
+                    <p>Gentle care for our littlest ones (6 weeks - 18 months) with soft play areas, nap times, and individual attention.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Toddler Tigers</h3>
+                    <p>Active play and learning for toddlers (18 months - 3 years) with music, movement, and social skills development.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Preschool Pandas</h3>
+                    <p>School preparation for 3-5 year olds with letters, numbers, science experiments, and creative arts.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Yummy Meals</h3>
+                    <p>Colorful, healthy meals that kids love! All dietary needs accommodated with fun food shapes and colors.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Adventure Bus</h3>
+                    <p>Safe transportation with fun music and friendly drivers for pick-up and drop-off from local schools.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-campground"></i>
+                    </div>
+                    <h3>Holiday Camps</h3>
+                    <p>Special holiday programs with themed weeks, field trips, and extra fun activities when schools are closed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Happy Gallery</h2>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1532423622396-10a3f979251a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Children playing with toys">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Creative Play Area</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Outdoor playground">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Outdoor Playground</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1564429238817-393bd4286b2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Learning activities">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Learning Activities</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Nap time">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Cozy Nap Time</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541692641319-981cc79ee10a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Arts and crafts">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Arts & Crafts</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Story time">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Story Time</h4>
+                    </div>
+                </div>
+                
+                <!-- Two additional gallery images -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516627145497-ae6953dfdd5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Children playing together">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Friendship & Fun</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Water play">
+                    <div class="gallery-overlay">
+                        <h4 style="color: white;">Water Play Area</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Happy Parents Say</h2>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial-slider">
+                    <div class="testimonial-item">
+                        <div class="testimonial-text">
+                            "The XYZ Daycare has been amazing for my son! He comes home every day with big smiles and stories about his adventures. The staff are so caring and creative!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah Johnson">
+                            </div>
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Mother of Leo (3 years)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="location">
+        <div class="container">
+            <div class="section-title">
+                <h2>Find Our Playland</h2>
+            </div>
+            
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <h3 style="color: var(--primary);">Visit Our Daycare Center</h3>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> 123 Playtime Lane, London SW1A 1AA, United Kingdom</p>
+                <p><i class="fas fa-phone" style="color: var(--secondary);"></i> +44 20 7123 4567 | <i class="fas fa-envelope" style="color: var(--primary);"></i> hello@xyzdaycare.co.uk</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>The XYZ Daycare</h3>
+                    <p>Creating magical childhood memories since 2012. A place where little minds grow and hearts fill with joy!</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Jumps</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#location">Find Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Baby Bears</a></li>
+                        <li><a href="#">Toddler Tigers</a></li>
+                        <li><a href="#">Preschool Pandas</a></li>
+                        <li><a href="#">Holiday Camps</a></li>
+                        <li><a href="#">After School Club</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Playtime Lane, London SW1A 1AA</li>
+                        <li><i class="fas fa-phone"></i> +44 20 7123 4567</li>
+                        <li><i class="fas fa-envelope"></i> hello@xyzdaycare.co.uk</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 7:00 AM - 6:30 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 The XYZ Daycare. All rights reserved. | Made with <i class="fas fa-heart" style="color: var(--accent);"></i> for happy children</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-btn" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+        </button>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3><i class="fas fa-robot"></i> Daycare Buddy</h3>
+                <button class="close-chatbot" id="closeChatbot">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-body" id="chatbotBody">
+                <div class="chat-message bot-message">
+                    <strong>Hi there! I'm Buddy!</strong> 👋 I can help answer questions about The XYZ Daycare!
+                </div>
+                
+                <div class="chat-message bot-message">
+                    Try asking me about:
+                    <div class="quick-questions">
+                        <button class="quick-btn" data-question="What are your opening hours?">Opening hours?</button>
+                        <button class="quick-btn" data-question="What ages do you accept?">Age groups?</button>
+                        <button class="quick-btn" data-question="What activities do you offer?">Activities?</button>
+                        <button class="quick-btn" data-question="Do you provide meals?">Meals provided?</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask me anything about daycare...">
+                <button id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        
+        // Initialize Google Map
+        function initMap() {
+            // Center map on London
+            const london = { lat: 51.5074, lng: -0.1278 };
+            
+            // Create map
+            const map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 14,
+                center: london,
+                styles: [
+                    {
+                        "featureType": "poi",
+                        "elementType": "labels",
+                        "stylers": [{"visibility": "off"}]
+                    },
+                    {
+                        "featureType": "water",
+                        "elementType": "geometry.fill",
+                        "stylers": [{"color": "#6DC9FF"}]
+                    },
+                    {
+                        "featureType": "landscape",
+                        "elementType": "geometry.fill",
+                        "stylers": [{"color": "#FFEEDD"}]
+                    }
+                ]
+            });
+            
+            // Custom daycare marker icon
+            const daycareIcon = {
+                url: "https://maps.google.com/mapfiles/ms/icons/purple-dot.png",
+                scaledSize: new google.maps.Size(50, 50)
+            };
+            
+            // Daycare location marker
+            const daycareMarker = new google.maps.Marker({
+                position: { lat: 51.5072, lng: -0.1276 },
+                map: map,
+                title: "The XYZ Daycare",
+                icon: daycareIcon
+            });
+            
+            // Info window for daycare
+            const daycareInfo = new google.maps.InfoWindow({
+                content: `
+                    <div style="padding: 15px; max-width: 250px;">
+                        <h3 style="margin: 0 0 10px 0; color: #FF9E6D; font-family: 'Comic Neue', cursive;">The XYZ Daycare</h3>
+                        <p style="margin: 0 0 10px 0;"><i class="fas fa-map-marker-alt" style="color: #FF6B9D;"></i> 123 Playtime Lane, London SW1A 1AA</p>
+                        <p style="margin: 0 0 10px 0;"><i class="fas fa-phone" style="color: #6DC9FF;"></i> +44 20 7123 4567</p>
+                        <p style="margin: 0;"><a href="#contact" style="color: #6DC9FF; text-decoration: none; font-weight: bold;">Contact Us →</a></p>
+                    </div>
+                `
+            });
+            
+            daycareMarker.addListener('click', () => {
+                daycareInfo.open(map, daycareMarker);
+            });
+            
+            // Add a restaurant marker (as requested)
+            const restaurantIcon = {
+                url: "https://maps.google.com/mapfiles/ms/icons/red-dot.png",
+                scaledSize: new google.maps.Size(40, 40)
+            };
+            
+            const restaurantMarker = new google.maps.Marker({
+                position: { lat: 51.5085, lng: -0.1257 },
+                map: map,
+                title: "Kids Cafe",
+                icon: restaurantIcon
+            });
+            
+            const restaurantInfo = new google.maps.InfoWindow({
+                content: `
+                    <div style="padding: 15px; max-width: 250px;">
+                        <h3 style="margin: 0 0 10px 0; color: #FF6B9D; font-family: 'Comic Neue', cursive;">Kids Cafe</h3>
+                        <p style="margin: 0 0 10px 0;"><i class="fas fa-utensils" style="color: #FF9E6D;"></i> 45 Piccadilly Circus, London W1J 0DA</p>
+                        <p style="margin: 0;">Child-friendly restaurant with play area</p>
+                    </div>
+                `
+            });
+            
+            restaurantMarker.addListener('click', () => {
+                restaurantInfo.open(map, restaurantMarker);
+            });
+            
+            // Open daycare info window by default
+            setTimeout(() => {
+                daycareInfo.open(map, daycareMarker);
+            }, 1000);
+        }
+        
+        // Chatbot functionality
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const sendMessageBtn = document.getElementById('sendMessage');
+        const chatInput = document.getElementById('chatInput');
+        const chatbotBody = document.getElementById('chatbotBody');
+        const quickButtons = document.querySelectorAll('.quick-btn');
+        
+        // Toggle chatbot window
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.style.display = 'flex';
+            chatbotToggle.style.display = 'none';
+            chatInput.focus();
+        });
+        
+        closeChatbot.addEventListener('click', () => {
+            chatbotWindow.style.display = 'none';
+            chatbotToggle.style.display = 'flex';
+        });
+        
+        // Send message function
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message === '') return;
+            
+            // Add user message to chat
+            addMessage(message, 'user');
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // Simulate AI response after a short delay
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage(response, 'bot');
+            }, 800);
+        }
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chat-message');
+            messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            messageDiv.textContent = text;
+            
+            chatbotBody.appendChild(messageDiv);
+            chatbotBody.scrollTop = chatbotBody.scrollHeight;
+        }
+        
+        // AI response logic - trained for daycare
+        function getAIResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+            
+            // Training the AI with daycare-related questions
+            if (lowerQuestion.includes('hour') || lowerQuestion.includes('open') || lowerQuestion.includes('time')) {
+                return "We're open Monday to Friday from 7:00 AM to 6:30 PM. We're closed on weekends and bank holidays, but we offer special holiday camps! 🕐";
+            } else if (lowerQuestion.includes('age') || lowerQuestion.includes('old') || lowerQuestion.includes('accept')) {
+                return "We welcome children from 6 weeks to 5 years old! We have Baby Bears (6 weeks-18 months), Toddler Tigers (18 months-3 years), and Preschool Pandas (3-5 years). 🐻🐯🐼";
+            } else if (lowerQuestion.includes('fee') || lowerQuestion.includes('cost') || lowerQuestion.includes('price')) {
+                return "Our fees start at £65 per day for full-time care. We offer sibling discounts and flexible payment options. Contact us for a personalized quote! 💰";
+            } else if (lowerQuestion.includes('meal') || lowerQuestion.includes('food') || lowerQuestion.includes('eat')) {
+                return "Yes! We provide yummy, healthy meals and snacks made fresh daily. We accommodate all dietary needs and allergies. Kids love our fun food shapes! 🍎🥕";
+            } else if (lowerQuestion.includes('activity') || lowerQuestion.includes('play') || lowerQuestion.includes('do')) {
+                return "We have SO many fun activities! Arts & crafts, music time, outdoor play, story time, water play, science experiments, and themed learning weeks! 🎨🎵";
+            } else if (lowerQuestion.includes('staff') || lowerQuestion.includes('teacher') || lowerQuestion.includes('qualif')) {
+                return "All our educators are fully qualified with DBS checks, pediatric first aid training, and lots of love for children! They're like extended family. 👩‍🏫❤️";
+            } else if (lowerQuestion.includes('safe') || lowerQuestion.includes('secure') || lowerQuestion.includes('protection')) {
+                return "Safety is our #1 priority! We have secure entry, CCTV, regular safety checks, and all staff are trained in emergency procedures. 🔒";
+            } else if (lowerQuestion.includes('program') || lowerQuestion.includes('curriculum') || lowerQuestion.includes('learn')) {
+                return "We follow the Early Years Foundation Stage (EYFS) through play-based learning. Each day includes creative, physical, and educational activities! 📚";
+            } else if (lowerQuestion.includes('tour') || lowerQuestion.includes('visit') || lowerQuestion.includes('see')) {
+                return "We'd LOVE to show you around! Book a tour anytime Monday-Friday 9 AM-4 PM. You'll see our colorful classrooms and meet our friendly team! 🏫";
+            } else if (lowerQuestion.includes('holiday') || lowerQuestion.includes('camp') || lowerQuestion.includes('summer')) {
+                return "Yes! We offer fantastic holiday camps with special themes, field trips, and extra fun activities when schools are closed. Ask about our upcoming themes! 🏕️";
+            } else if (lowerQuestion.includes('contact') || lowerQuestion.includes('phone') || lowerQuestion.includes('email')) {
+                return "Call us at +44 20 7123 4567 or email hello@xyzdaycare.co.uk. We're at 123 Playtime Lane, London SW1A 1AA. Can't wait to hear from you! 📞";
+            } else {
+                return "That's a great question! For specific details, I recommend contacting our friendly team at +44 20 7123 4567. They'd love to help! 😊";
+            }
+        }
+        
+        // Send message on button click
+        sendMessageBtn.addEventListener('click', sendMessage);
+        
+        // Send message on Enter key
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Quick question buttons
+        quickButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const question = button.getAttribute('data-question');
+                chatInput.value = question;
+                sendMessage();
+            });
+        });
+        
+        // Initialize with a welcome message after a delay
+        setTimeout(() => {
+            if (!chatbotWindow.style.display || chatbotWindow.style.display === 'none') {
+                addMessage("Hello! I'm Buddy, your daycare assistant! I can tell you about our programs, hours, fees, activities, or anything else about The XYZ Daycare! What would you like to know? 😊", 'bot');
+            }
+        }, 2000);
+        
+        // Add automatic greeting after 5 seconds if chatbot is closed
+        setTimeout(() => {
+            if (!chatbotWindow.style.display || chatbotWindow.style.display === 'none') {
+                addMessage("👋 Hi there! Need info about our daycare? Just click the robot button below to chat with me!", 'bot');
+            }
+        }, 5000);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 249, 245, 0.98)';
+                header.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 249, 245, 0.95)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        
+        // Add animation to elements on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.service-card, .about-image, .gallery-item, .feature-item');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0) rotate(0)';
+                }
+            });
+        }
+        
+        // Set initial state for animation
+        document.querySelectorAll('.service-card, .about-image, .gallery-item, .feature-item').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        });
+        
+        // Create floating bubbles
+        function createBubbles() {
+            const bubblesContainer = document.createElement('div');
+            bubblesContainer.id = 'bubbles-container';
+            bubblesContainer.style.position = 'fixed';
+            bubblesContainer.style.top = '0';
+            bubblesContainer.style.left = '0';
+            bubblesContainer.style.width = '100%';
+            bubblesContainer.style.height = '100%';
+            bubblesContainer.style.pointerEvents = 'none';
+            bubblesContainer.style.zIndex = '-1';
+            document.body.appendChild(bubblesContainer);
+            
+            const colors = ['#FF9E6D', '#6DC9FF', '#FFD166', '#FF6B9D', '#06D6A0'];
+            
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.width = Math.random() * 60 + 20 + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.background = colors[Math.floor(Math.random() * colors.length)];
+                bubble.style.opacity = Math.random() * 0.3 + 0.1;
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.top = Math.random() * 100 + '%';
+                bubble.style.position = 'absolute';
+                bubble.style.borderRadius = '50%';
+                
+                bubblesContainer.appendChild(bubble);
+                
+                // Animate bubble
+                animateBubble(bubble);
+            }
+        }
+        
+        function animateBubble(bubble) {
+            let x = parseFloat(bubble.style.left);
+            let y = parseFloat(bubble.style.top);
+            let xSpeed = (Math.random() - 0.5) * 0.5;
+            let ySpeed = (Math.random() - 0.5) * 0.5;
+            
+            function moveBubble() {
+                x += xSpeed;
+                y += ySpeed;
+                
+                // Bounce off edges
+                if (x < 0 || x > 100) xSpeed *= -1;
+                if (y < 0 || y > 100) ySpeed *= -1;
+                
+                bubble.style.left = x + '%';
+                bubble.style.top = y + '%';
+                
+                requestAnimationFrame(moveBubble);
+            }
+            
+            moveBubble();
+        }
+        
+        // Create bubbles on page load
+        window.addEventListener('load', () => {
+            createBubbles();
+            animateOnScroll();
+        });
+        
+        // Trigger animations on scroll
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
